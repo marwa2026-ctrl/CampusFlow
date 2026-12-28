@@ -3,15 +3,15 @@
   "version": "1.0.0",
   "description": "CampusFlow — Your Academic Life. One Connected Space.",
   "main": "server.js",
+  "engines": {
+    "node": ">=22.0.0"
+  },
   "scripts": {
-  "start": "node --env-file=.env server.js",
-  "dev": "node --env-file=.env --watch server.js"
-},
+    "start": "node --env-file-if-exists=.env server.js",
+    "dev": "node --env-file-if-exists=.env --watch server.js"
+  },
   "dependencies": {
     "ejs": "^3.1.10",
-    "mongodb": "^8.0.0"
-  },
-  "engines": {
-    "node": ">=18"
+    "mongodb": "^6.0.0"
   }
 }
