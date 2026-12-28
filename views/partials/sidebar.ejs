@@ -1,0 +1,51 @@
+<aside class="sidebar" id="sidebar" aria-label="Main navigation">
+  <div class="sidebar__brand">
+    <div class="sidebar__logo">CF</div>
+    <div class="sidebar__brand-text">
+      <strong>CampusFlow</strong>
+      <span>Personal academic workspace</span>
+    </div>
+  </div>
+
+  <nav class="sidebar__nav" aria-label="Sections">
+    <% nav.forEach(function(group) { %>
+      <div class="sidebar__group">
+        <p class="sidebar__group-label"><%= group.section %></p>
+        <ul class="sidebar__list">
+          <% group.items.forEach(function(item) { %>
+            <li>
+              <a class="sidebar__link <%= page === item.id ? 'is-active' : '' %>"
+                 href="<%= item.href %>"
+                 <%- page === item.id ? 'aria-current="page"' : '' %>>
+                <i data-lucide="<%= item.icon %>" class="sidebar__icon"></i>
+                <span><%= item.label %></span>
+                <% if (item.id === 'notifications' && unread > 0) { %>
+                  <span class="badge badge--dot"><%= unread %></span>
+                <% } %>
+                <% if (item.id === 'messages' && unreadMessages > 0) { %>
+                  <span class="badge badge--dot"><%= unreadMessages %></span>
+                <% } %>
+              </a>
+            </li>
+          <% }); %>
+        </ul>
+      </div>
+    <% }); %>
+  </nav>
+
+  <div class="sidebar__footer">
+    <a class="sidebar__profile" href="/profile">
+      <div class="avatar avatar--sm">
+        <% if (student.avatar) { %>
+          <img src="<%= student.avatar %>" alt="" />
+        <% } else { %>
+          <span><%= student.name.split(' ').map(function(w){ return w[0]; }).slice(0,2).join('') %></span>
+        <% } %>
+      </div>
+      <div class="sidebar__profile-text">
+        <strong><%= student.name %></strong>
+        <span><%= student.semester %></span>
+      </div>
+    </a>
+  </div>
+</aside>

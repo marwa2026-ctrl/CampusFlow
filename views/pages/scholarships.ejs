@@ -1,0 +1,28 @@
+<section class="page-head">
+  <h2>Scholarships</h2>
+  <p class="muted">Opportunities available to you, with deadlines and requirements.</p>
+</section>
+
+<div class="scholarship-grid">
+  <% scholarships.forEach(function(s) { %>
+    <article class="scholarship-card glass">
+      <div class="scholarship-card__top">
+        <span class="badge badge--neutral"><%= s.provider %></span>
+        <strong><%= s.amount %></strong>
+      </div>
+      <h4><%= s.title %></h4>
+      <p class="muted"><%= s.description %></p>
+      <p class="scholarship-card__deadline"><i data-lucide="clock"></i> Deadline in <%= s.deadlineIn %> days</p>
+      <details>
+        <summary>Eligibility &amp; Documents</summary>
+        <ul class="list list--plain">
+          <% s.criteria.forEach(function(c) { %><li><i data-lucide="check"></i> <%= c %></li><% }); %>
+          <% s.documents.forEach(function(d) { %><li><i data-lucide="file"></i> <%= d %></li><% }); %>
+        </ul>
+      </details>
+      <button class="btn btn--<%= s.saved ? 'primary' : 'ghost' %> btn--block save-scholarship" data-id="<%= s.id %>">
+        <i data-lucide="bookmark"></i> <span><%= s.saved ? 'Saved' : 'Save Scholarship' %></span>
+      </button>
+    </article>
+  <% }); %>
+</div>

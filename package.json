@@ -1,0 +1,17 @@
+{
+  "name": "campusflow",
+  "version": "1.0.0",
+  "description": "CampusFlow — Your Academic Life. One Connected Space.",
+  "main": "server.js",
+  "scripts": {
+  "start": "node --env-file=.env server.js",
+  "dev": "node --env-file=.env --watch server.js"
+},
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "mongodb": "^8.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

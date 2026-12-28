@@ -1,0 +1,7 @@
+.course-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+.course-card { border-radius: var(--radius-lg); padding: 22px; display: flex; flex-direction: column; gap: 10px; }
+.course-card__title { font-size: 18px; margin: 0; }
+.course-card__desc { font-size: 13px; color: var(--text-secondary); }
+.course-card__meta { display: flex; gap: 14px; font-size: 12px; color: var(--text-muted); flex-wrap: wrap; }
+.course-card__meta span { display: flex; align-items: center; gap: 5px; }
+.course-card__progress { font-size: 11.5px; color: var(--text-muted); margin: 0; }

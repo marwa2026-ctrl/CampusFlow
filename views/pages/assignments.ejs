@@ -1,0 +1,36 @@
+<section class="page-head">
+  <h2>Assignments</h2>
+  <p class="muted">Track, work on, and submit your academic assignments.</p>
+</section>
+
+<div class="filter-bar" id="assignmentFilters">
+  <button class="chip is-active" data-status="all">All</button>
+  <button class="chip" data-status="pending">Pending</button>
+  <button class="chip" data-status="submitted">Submitted</button>
+  <button class="chip" data-status="graded">Graded</button>
+  <button class="chip" data-status="overdue">Overdue</button>
+</div>
+
+<div class="assignment-grid" id="assignmentGrid">
+  <% assignments.forEach(function(a) { %>
+    <article class="assignment-card glass"
+             data-status="<%= a.overdue ? 'overdue' : a.status === 'graded' ? 'graded' : a.status === 'submitted' ? 'submitted' : 'pending' %>">
+      <div class="assignment-card__top">
+        <span class="badge badge--neutral"><%= a.course ? a.course.code : '' %></span>
+        <span class="badge badge--<%= a.priority === 'high' ? 'danger' : a.priority === 'medium' ? 'warn' : 'neutral' %>"><%= a.priority %></span>
+      </div>
+      <h4><a href="/assignments/<%= a.id %>"><%= a.title %></a></h4>
+      <p class="muted"><%= a.course ? a.course.title : '' %> · <%= a.teacher ? a.teacher.name : '' %></p>
+      <p class="assignment-card__due">
+        <i data-lucide="clock"></i>
+        Due <%= new Date(a.dueDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) %>
+      </p>
+      <div class="assignment-card__foot">
+        <span class="badge badge--neutral"><%= a.maxMarks %> marks</span>
+        <a class="btn btn--primary btn--sm" href="/assignments/<%= a.id %>">
+          <%= a.status === 'submitted' ? 'View' : a.status === 'graded' ? 'Feedback' : 'Open' %>
+        </a>
+      </div>
+    </article>
+  <% }); %>
+</div>

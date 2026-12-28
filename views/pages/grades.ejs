@@ -1,0 +1,43 @@
+<section class="page-head">
+  <h2>Academic Results</h2>
+  <p class="muted"><%= semester %> · Official grades are read-only.</p>
+</section>
+
+<div class="stat-row">
+  <div class="stat-card glass"><span>Current GPA</span><strong><%= gpa.toFixed(2) %></strong></div>
+  <div class="stat-card glass"><span>Courses</span><strong><%= grades.length %></strong></div>
+</div>
+
+<section class="panel">
+  <h3>Course Grades</h3>
+  <table class="table">
+    <thead>
+      <tr><th>Course</th><th>Assignments</th><th>Exam</th><th>Total</th><th>Grade</th><th>GPA</th></tr>
+    </thead>
+    <tbody>
+      <% grades.forEach(function(g) { %>
+        <tr>
+          <td><%= g.course ? g.course.title : g.courseId %></td>
+          <td><%= g.assignmentMarks %></td>
+          <td><%= g.examMark %></td>
+          <td><strong><%= g.total %></strong></td>
+          <td><span class="badge badge--success"><%= g.letter %></span></td>
+          <td><%= g.gpa.toFixed(1) %></td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+</section>
+
+<section class="panel">
+  <h3>Performance</h3>
+  <div class="chart">
+    <% grades.forEach(function(g) { %>
+      <div class="chart__bar"
+           data-height="<%= g.total %>"
+           title="<%= (g.course ? g.course.title : 'Course') + ' — ' + g.total + '%' %>">
+        <span><%= g.total %>%</span>
+      </div>
+    <% }); %>
+  </div>
+</section>

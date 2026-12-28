@@ -1,0 +1,164 @@
+<section class="hero glass">
+  <div class="hero__greeting">
+    <p class="eyebrow"><%= greeting %></p>
+    <h2 class="hero__name"><%= student.name %></h2>
+    <p class="hero__meta"><%= todayLabel %> · <%= student.semester %> · <%= student.academicYear %></p>
+    <p class="hero__motivation"><%= motivation %></p>
+  </div>
+
+  <div class="hero__stats">
+    <div class="stat">
+      <span class="stat__label">GPA</span>
+      <strong class="stat__value"><%= stats.gpa.toFixed(2) %></strong>
+    </div>
+    <div class="stat">
+      <span class="stat__label">Attendance</span>
+      <strong class="stat__value"><%= stats.attendance %>%</strong>
+    </div>
+    <div class="stat">
+      <span class="stat__label">Courses</span>
+      <strong class="stat__value"><%= stats.completedCourses %></strong>
+    </div>
+    <div class="stat">
+      <span class="stat__label">Progress</span>
+      <strong class="stat__value"><%= stats.progress %>%</strong>
+    </div>
+  </div>
+</section>
+
+<% if (nextClass) { %>
+<section class="next-class glass" id="nextClassCard">
+  <div class="next-class__head">
+    <span class="pill pill--live"><span class="dot"></span> Next Class</span>
+    <span class="next-class__countdown" data-countdown="<%= nextClass.startsAt %>">—</span>
+  </div>
+
+  <div class="next-class__body">
+    <div class="next-class__info">
+      <h3 class="next-class__title"><%= nextClass.title %></h3>
+      <div class="next-class__teacher">
+        <div class="avatar avatar--sm"><span><%= nextClass.teacher ? nextClass.teacher.name.split(' ').map(function(w){return w[0];}).slice(0,2).join('') : '—' %></span></div>
+        <span><%= nextClass.teacher ? nextClass.teacher.name : 'Instructor' %></span>
+      </div>
+      <ul class="next-class__meta">
+        <li><i data-lucide="clock"></i> <%= nextClass.start %> – <%= nextClass.end %></li>
+        <li><i data-lucide="map-pin"></i> <%= nextClass.room %></li>
+        <li><i data-lucide="book-open"></i> <%= nextClass.course ? nextClass.course.code : '' %></li>
+      </ul>
+    </div>
+
+    <div class="next-class__action">
+      <a class="btn btn--primary btn--lg" href="/live-classes">
+        <i data-lucide="video"></i> Join Class
+      </a>
+      <a class="btn btn--ghost" href="/timetable">View timetable</a>
+    </div>
+  </div>
+</section>
+<% } else { %>
+<section class="next-class glass">
+  <div class="next-class__body">
+    <div class="next-class__info">
+      <h3 class="next-class__title">No upcoming classes</h3>
+      <p class="muted">Your schedule is clear. Use the planner to add a study session.</p>
+    </div>
+    <div class="next-class__action">
+      <a class="btn btn--primary" href="/planner">Open Study Planner</a>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<div class="grid grid--2">
+  <section class="panel">
+    <header class="panel__head">
+      <h3>Upcoming Assignments</h3>
+      <a href="/assignments" class="panel__link">View all</a>
+    </header>
+
+    <% if (assignments.length) { %>
+      <ul class="list">
+        <% assignments.forEach(function(a) { %>
+          <li class="list__item">
+            <div>
+              <a href="/assignments/<%= a.id %>" class="list__title"><%= a.title %></a>
+              <p class="list__meta"><%= a.course ? a.course.title : 'Course' %> · Due <%= new Date(a.dueDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) %></p>
+            </div>
+            <span class="badge <%= a.overdue ? 'badge--danger' : a.status === 'submitted' ? 'badge--success' : a.status === 'graded' ? 'badge--success' : 'badge--warn' %>">
+              <%= a.overdue ? 'Overdue' : a.status === 'submitted' ? 'Submitted' : a.status === 'graded' ? 'Graded' : 'Pending' %>
+            </span>
+          </li>
+        <% }); %>
+      </ul>
+    <% } else { %>
+      <p class="empty">No upcoming assignments.</p>
+    <% } %>
+  </section>
+
+  <section class="panel">
+    <header class="panel__head">
+      <h3>Upcoming Exams</h3>
+      <a href="/exams" class="panel__link">View all</a>
+    </header>
+
+    <% if (exams.length) { %>
+      <ul class="list">
+        <% exams.forEach(function(e) { %>
+          <li class="list__item">
+            <div>
+              <span class="list__title"><%= e.title %></span>
+              <p class="list__meta"><%= e.course ? e.course.title : '' %> · <%= new Date(e.date).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) %> at <%= e.start %></p>
+            </div>
+            <span class="badge badge--neutral"><%= e.location %></span>
+          </li>
+        <% }); %>
+      </ul>
+    <% } else { %>
+      <p class="empty">No scheduled exams.</p>
+    <% } %>
+  </section>
+</div>
+
+<section class="panel">
+  <header class="panel__head">
+    <h3>Weekly Schedule</h3>
+    <a href="/timetable" class="panel__link">Open timetable</a>
+  </header>
+
+  <div class="week-preview">
+    <% [1,2,3,4,5,6].forEach(function(day) { %>
+      <div class="week-preview__col">
+        <p class="week-preview__day">
+          <%= ['Mon','Tue','Wed','Thu','Fri','Sat'][day - 1] %>
+        </p>
+        <ul>
+          <% timetable.filter(function(t){ return t.day === day; }).sort(function(a,b){ return a.start.localeCompare(b.start); }).slice(0,4).forEach(function(t) { %>
+            <li class="week-preview__entry">
+              <span><%= t.start %></span>
+              <strong><%= t.title %></strong>
+            </li>
+          <% }); %>
+        </ul>
+      </div>
+    <% }); %>
+  </div>
+</section>
+
+<section class="panel">
+  <header class="panel__head">
+    <h3>Notifications</h3>
+    <a href="/notifications" class="panel__link">View all</a>
+  </header>
+
+  <ul class="list">
+    <% notifications.forEach(function(n) { %>
+      <li class="list__item">
+        <div>
+          <a class="list__title" href="<%= n.link %>"><%= n.title %></a>
+          <p class="list__meta"><%= n.body %></p>
+        </div>
+        <% if (!n.read) { %><span class="badge badge--dot">New</span><% } %>
+      </li>
+    <% }); %>
+  </ul>
+</section>

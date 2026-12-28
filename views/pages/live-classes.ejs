@@ -1,0 +1,78 @@
+<section class="live-hero glass">
+  <div>
+    <p class="eyebrow">Virtual Classroom</p>
+    <h2>Live &amp; Upcoming Classes</h2>
+    <p class="muted">Join your classes directly inside CampusFlow — no external links.</p>
+  </div>
+  <div class="live-hero__legend">
+    <span class="pill pill--live"><span class="dot"></span> Live now</span>
+    <span class="pill">Upcoming</span>
+    <span class="pill">Recorded</span>
+  </div>
+</section>
+
+<section class="live-section">
+  <h3 class="section-title">Live Now</h3>
+  <% if (live.length) { %>
+    <div class="live-grid">
+      <% live.forEach(function(m) { %>
+        <article class="live-card live-card--live glass">
+          <div class="live-card__top">
+            <span class="pill pill--live"><span class="dot"></span> Live</span>
+            <span class="live-card__course"><%= m.course ? m.course.code : '' %></span>
+          </div>
+          <h4 class="live-card__title"><%= m.title %></h4>
+          <p class="live-card__teacher"><%= m.hostName || (m.teacher && m.teacher.name) %></p>
+          <p class="live-card__meta"><%= m.room %></p>
+          <a class="btn btn--primary btn--block" href="/meeting/<%= m.id %>">
+            <i data-lucide="video"></i> Join Meeting
+          </a>
+        </article>
+      <% }); %>
+    </div>
+  <% } else { %>
+    <p class="empty">No classes are live right now.</p>
+  <% } %>
+</section>
+
+<section class="live-section">
+  <h3 class="section-title">Upcoming Classes</h3>
+  <div class="live-grid">
+    <% upcoming.forEach(function(m) { %>
+      <article class="live-card glass">
+        <div class="live-card__top">
+          <span class="pill">Upcoming</span>
+          <span class="live-card__course"><%= m.course ? m.course.code : '' %></span>
+        </div>
+        <h4 class="live-card__title"><%= m.title %></h4>
+        <p class="live-card__teacher"><%= m.hostName || (m.teacher && m.teacher.name) %></p>
+        <p class="live-card__meta"><%= new Date(m.startAt).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) %></p>
+        <a class="btn btn--ghost btn--block" href="/meeting/<%= m.id %>">
+          <i data-lucide="door-open"></i> Open Room
+        </a>
+      </article>
+    <% }); %>
+  </div>
+</section>
+
+<section class="live-section">
+  <h3 class="section-title">Previous Classes</h3>
+  <div class="live-grid">
+    <% past.forEach(function(m) { %>
+      <article class="live-card glass">
+        <div class="live-card__top">
+          <span class="pill">Completed</span>
+          <span class="live-card__course"><%= m.course ? m.course.code : '' %></span>
+        </div>
+        <h4 class="live-card__title"><%= m.title %></h4>
+        <p class="live-card__teacher"><%= m.hostName || (m.teacher && m.teacher.name) %></p>
+        <p class="live-card__meta"><%= new Date(m.startAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) %></p>
+        <% if (m.recordingId) { %>
+          <a class="btn btn--ghost btn--block" href="/recordings"><i data-lucide="play"></i> View Recording</a>
+        <% } else { %>
+          <span class="badge badge--neutral">No recording</span>
+        <% } %>
+      </article>
+    <% }); %>
+  </div>
+</section>  

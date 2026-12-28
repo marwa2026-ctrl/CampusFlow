@@ -1,0 +1,56 @@
+<section class="page-head">
+  <a class="back-link" href="/assignments"><i data-lucide="arrow-left"></i> Back to Assignments</a>
+  <h2><%= assignment.title %></h2>
+  <p class="muted"><%= assignment.course ? assignment.course.title : '' %> · <%= assignment.teacher ? assignment.teacher.name : '' %></p>
+</section>
+
+<div class="grid grid--2">
+  <section class="panel">
+    <h3>Instructions</h3>
+    <p><%= assignment.description %></p>
+    <ul class="list list--plain">
+      <% (assignment.instructions || []).forEach(function(i) { %><li><i data-lucide="check"></i> <%= i %></li><% }); %>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h3>Submission Details</h3>
+    <ul class="list list--plain">
+      <li><i data-lucide="clock"></i> Due <%= new Date(assignment.dueDate).toLocaleString('en-GB') %></li>
+      <li><i data-lucide="award"></i> <%= assignment.maxMarks %> marks</li>
+      <li><i data-lucide="info"></i> <%= assignment.allowLate ? 'Late submissions accepted' : 'No late submissions' %></li>
+    </ul>
+    <% if (overdue) { %><p class="badge badge--danger">Deadline passed</p><% } %>
+  </section>
+</div>
+
+<section class="panel" id="submissionPanel" data-assignment-id="<%= assignment.id %>">
+  <h3>Your Submission</h3>
+
+  <% if (submission && submission.status === 'graded') { %>
+    <div class="feedback glass">
+      <p><strong>Grade:</strong> <%= submission.grade %> / <%= assignment.maxMarks %></p>
+      <p><strong>Feedback:</strong> <%= submission.feedback || 'No feedback provided.' %></p>
+    </div>
+  <% } else if (submission && submission.status === 'submitted') { %>
+    <div class="badge badge--success">Submitted</div>
+    <p class="muted">Submitted on <%= new Date(submission.submittedAt).toLocaleString('en-GB') %></p>
+    <pre class="submission-content"><%= submission.content %></pre>
+  <% } else { %>
+    <div class="field">
+      <label for="submissionContent">Your Answer</label>
+      <textarea id="submissionContent" rows="8" placeholder="Write your answer here..."><%= submission ? submission.content : '' %></textarea>
+    </div>
+
+    <div class="field">
+      <label for="submissionFiles">Attach Files</label>
+      <input type="file" id="submissionFiles" multiple />
+      <p class="muted" style="font-size:12px;">Files are stored locally in this demo.</p>
+    </div>
+
+    <div class="modal__actions">
+      <button class="btn btn--ghost" id="saveDraftBtn">Save Draft</button>
+      <button class="btn btn--primary" id="submitAssignmentBtn">Submit Assignment</button>
+    </div>
+  <% } %>
+</section>

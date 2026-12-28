@@ -1,0 +1,54 @@
+<header class="navbar">
+  <div class="navbar__left">
+    <button class="icon-btn navbar__toggle" id="sidebarToggle" aria-label="Toggle navigation">
+      <i data-lucide="panel-left"></i>
+    </button>
+
+    <div class="navbar__titles">
+      <h1 class="navbar__title"><%= title %></h1>
+      <% if (breadcrumb) { %>
+        <p class="navbar__breadcrumb">CampusFlow / <%= breadcrumb %></p>
+      <% } %>
+    </div>
+  </div>
+
+  <div class="navbar__right">
+    <div class="navbar__search">
+      <i data-lucide="search" class="navbar__search-icon"></i>
+      <input type="search" placeholder="Search courses, assignments..." id="globalSearch" aria-label="Search" />
+    </div>
+
+    <a class="icon-btn" href="/notifications" aria-label="Notifications">
+      <i data-lucide="bell"></i>
+      <% if (unread > 0) { %><span class="icon-btn__dot"></span><% } %>
+    </a>
+
+    <button class="icon-btn" id="themeToggle" aria-label="Switch theme">
+      <i data-lucide="sun-moon"></i>
+    </button>
+
+    <div class="navbar__user">
+      <button class="navbar__avatar" id="userMenuButton" aria-haspopup="true" aria-expanded="false">
+        <div class="avatar avatar--sm">
+          <% if (student.avatar) { %>
+            <img src="<%= student.avatar %>" alt="" />
+          <% } else { %>
+            <span><%= student.name.split(' ').map(function(w){ return w[0]; }).slice(0,2).join('') %></span>
+          <% } %>
+        </div>
+      </button>
+
+      <div class="navbar__menu" id="userMenu" hidden>
+        <div class="navbar__menu-head">
+          <strong><%= student.name %></strong>
+          <span><%= student.email %></span>
+        </div>
+        <a href="/profile"><i data-lucide="user-round"></i> Profile</a>
+        <a href="/settings"><i data-lucide="settings"></i> Settings</a>
+        <a href="/certificates"><i data-lucide="scroll-text"></i> Certificates</a>
+        <hr />
+        <button id="logoutButton"><i data-lucide="log-out"></i> Sign out</button>
+      </div>
+    </div>
+  </div>
+</header>

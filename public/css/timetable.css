@@ -1,0 +1,89 @@
+.timetable {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  font-size: 12.5px;
+  box-shadow: var(--shadow-sm);
+}
+
+.timetable__head {
+  display: grid;
+  grid-template-columns: 110px repeat(7, 1fr);
+  background: var(--bg-card-2);
+  border-bottom: 1px solid var(--border);
+}
+.timetable__corner,
+.timetable__day {
+  padding: 12px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--brand);
+}
+.timetable__row {
+  display: grid;
+  grid-template-columns: 110px repeat(7, 1fr);
+  border-bottom: 1px solid var(--border);
+  min-height: 78px;
+}
+.timetable__row:last-child { border-bottom: none; }
+.timetable__time {
+  padding: 12px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  border-right: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+}
+.timetable__cell {
+  padding: 6px;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.timetable__cell:last-child { border-right: none; }
+
+.tt-block {
+  border-radius: 10px;
+  padding: 7px 9px;
+  background: var(--brand-soft);
+  border-left: 3px solid var(--brand);
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.tt-block:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(91, 106, 208, 0.16);
+}
+.tt-block strong {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tt-block span { font-size: 10px; color: var(--text-secondary); }
+
+.tt-block--lab {
+  background: #E6E9FB;
+  border-left-color: #6672CE;
+}
+.tt-block--study {
+  background: var(--bg-card-2);
+  border-left-color: var(--text-muted);
+}
+.tt-block--personal {
+  background: var(--brand-pink-soft);
+  border-left-color: var(--brand-pink);
+}
+.tt-block--personal strong { color: #9E4763; }

@@ -1,0 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root,
+[data-theme="light"] {
+  --bg-main: #EDF2F8;
+  --bg-secondary: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-card-2: #F4F7FC;
+  --bg-elevated: #E8EEF9;
+
+  --text-primary: #1E293B;
+  --text-soft: #334155;
+  --text-secondary: #64748B;
+  --text-muted: #94A3B8;
+
+  --brand: #5B6AD0;
+  --brand-strong: #4A58B8;
+  --brand-soft: #EBEFFC;
+  --brand-indigo: #6672CE;
+  --brand-blue: #4E66BC;
+  --brand-pink: #D9829C;
+  --brand-pink-soft: #FCECF1;
+  --brand-teal: #2F9E8F;
+  --brand-teal-soft: #E4F6F2;
+
+  --border: rgba(30, 41, 59, 0.07);
+  --glow: rgba(91, 106, 208, 0.10);
+
+  --radius-sm: 10px;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 26px;
+
+  --shadow-sm: 0 4px 14px rgba(30, 41, 59, 0.05);
+  --shadow: 0 12px 32px rgba(30, 41, 59, 0.08);
+  --shadow-lg: 0 24px 60px rgba(30, 41, 59, 0.12);
+
+  --font: 'Plus Jakarta Sans', 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --sidebar-w: 268px;
+  --navbar-h: 72px;
+
+  --transition: 180ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme="dark"] {
+  --bg-main: #0F1420;
+  --bg-secondary: #151B2B;
+  --bg-card: #1A2235;
+  --bg-card-2: #212B42;
+  --bg-elevated: #2A3550;
+
+  --text-primary: #F1F5F9;
+  --text-soft: #E2E8F0;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+
+  --brand: #7483E8;
+  --brand-strong: #8B98F0;
+  --brand-soft: rgba(116, 131, 232, 0.16);
+  --brand-indigo: #7C88E8;
+  --brand-blue: #5E76D6;
+  --brand-pink: #E094AE;
+  --brand-pink-soft: rgba(224, 148, 174, 0.16);
+  --brand-teal: #3FB8A6;
+  --brand-teal-soft: rgba(63, 184, 166, 0.16);
+
+  --border: rgba(255, 255, 255, 0.08);
+  --glow: rgba(116, 131, 232, 0.14);
+
+  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.25);
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.5);
+}

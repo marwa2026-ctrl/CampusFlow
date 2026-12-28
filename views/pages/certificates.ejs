@@ -1,0 +1,26 @@
+<section class="page-head">
+  <h2>Certificates</h2>
+  <p class="muted">Your academic achievements. Printable at any time.</p>
+</section>
+
+<% if (!certificates.length) { %>
+  <p class="empty">No certificates issued yet.</p>
+<% } else { %>
+  <div class="certificate-grid">
+    <% certificates.forEach(function(c) { %>
+      <article class="certificate-card glass">
+        <div class="certificate-card__seal"><i data-lucide="award"></i></div>
+        <h4><%= c.title %></h4>
+        <p class="muted"><%= c.course %></p>
+        <p class="muted" style="font-size:12px;">Issued <%= new Date(c.issueDate).toLocaleDateString('en-GB') %></p>
+        <p class="certificate-card__id"><%= c.certificateId %></p>
+        <a class="btn btn--primary btn--block"
+           href="/certificates/<%= c.id %>/print"
+           target="_blank"
+           rel="noopener">
+          <i data-lucide="printer"></i> Print Certificate
+        </a>
+      </article>
+    <% }); %>
+  </div>
+<% } %>

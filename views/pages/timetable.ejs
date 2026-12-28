@@ -1,0 +1,62 @@
+<section class="page-head page-head--row">
+  <div>
+    <h2>Weekly Time Table</h2>
+    <p class="muted">Official classes are locked. You can add personal study sessions.</p>
+  </div>
+  <div class="timetable-controls">
+    <button class="btn btn--ghost" data-view="weekly" id="viewWeekly">Weekly</button>
+    <button class="btn btn--ghost" data-view="daily" id="viewDaily">Daily</button>
+    <button class="btn btn--primary" id="addEventButton"><i data-lucide="plus"></i> Add Personal Event</button>
+  </div>
+</section>
+
+<div class="timetable" id="timetable" data-entries='<%- JSON.stringify(entries) %>'>
+  <div class="timetable__head">
+    <span class="timetable__corner">Time</span>
+    <% [1,2,3,4,5,6,0].forEach(function(day) { %>
+      <span class="timetable__day"><%= ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][day] %></span>
+    <% }); %>
+  </div>
+
+  <% var slots = ['08:00','09:00','10:00','10:30','11:30','12:30','13:30','14:30']; %>
+  <% var ends  = ['09:00','10:00','10:30','11:30','12:30','13:30','14:30','15:30']; %>
+  <% slots.forEach(function(start, i) { %>
+    <div class="timetable__row">
+      <span class="timetable__time"><%= start %> – <%= ends[i] %></span>
+      <% [1,2,3,4,5,6,0].forEach(function(day) { %>
+        <div class="timetable__cell">
+          <% entries.filter(function(e){ return e.day === day && e.start === start; }).forEach(function(e) { %>
+            <div class="tt-block tt-block--<%= e.kind || 'lecture' %>" data-id="<%= e.id %>" title="<%= e.title %> · <%= e.room %>">
+              <strong><%= e.title %></strong>
+              <span><%= e.room %></span>
+            </div>
+          <% }); %>
+        </div>
+      <% }); %>
+    </div>
+  <% }); %>
+</div>
+
+<dialog class="modal" id="eventDialog">
+  <form method="dialog" class="modal__body" id="eventForm">
+    <h3>Add Personal Event</h3>
+    <div class="field"><label>Title</label><input name="title" required maxlength="80" /></div>
+    <div class="field"><label>Day</label>
+      <select name="day">
+        <option value="1">Monday</option><option value="2">Tuesday</option>
+        <option value="3">Wednesday</option><option value="4">Thursday</option>
+        <option value="5">Friday</option><option value="6">Saturday</option>
+        <option value="0">Sunday</option>
+      </select>
+    </div>
+    <div class="field-row">
+      <div class="field"><label>Start</label><input name="start" type="time" value="16:00" required /></div>
+      <div class="field"><label>End</label><input name="end" type="time" value="17:00" required /></div>
+    </div>
+    <div class="field"><label>Location</label><input name="room" placeholder="Library · Study Pod" /></div>
+    <div class="modal__actions">
+      <button class="btn btn--ghost" type="button" id="cancelEvent">Cancel</button>
+      <button class="btn btn--primary" type="submit">Save Event</button>
+    </div>
+  </form>
+</dialog>

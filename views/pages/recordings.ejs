@@ -1,0 +1,25 @@
+<section class="page-head">
+  <h2>Recordings</h2>
+  <p class="muted">Recorded class sessions available to you.</p>
+</section>
+
+<div class="recording-grid">
+  <% recordings.forEach(function(r) { %>
+    <article class="recording-card glass">
+      <div class="recording-card__thumb"><i data-lucide="video"></i></div>
+      <h4><%= r.title %></h4>
+      <p class="muted"><%= r.course ? r.course.title : '' %></p>
+      <p class="muted"><%= new Date(r.date).toLocaleDateString('en-GB') %> · <%= r.duration %></p>
+      <div class="recording-card__actions">
+        <% if (r.url) { %>
+          <a class="btn btn--primary btn--sm" href="<%= r.url %>" target="_blank" rel="noopener">Play</a>
+        <% } else { %>
+          <span class="badge badge--neutral">Recording pending</span>
+        <% } %>
+        <button class="btn btn--ghost btn--sm bookmark-btn" data-id="<%= r.id %>" data-active="<%= r.bookmarked %>">
+          <i data-lucide="bookmark"></i>
+        </button>
+      </div>
+    </article>
+  <% }); %>
+</div>

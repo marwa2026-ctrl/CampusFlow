@@ -1,0 +1,24 @@
+<section class="page-head page-head--row">
+  <div>
+    <h2>Notifications</h2>
+    <p class="muted">All your academic notifications in one place.</p>
+  </div>
+  <button class="btn btn--ghost" id="readAllBtn">Mark all as read</button>
+</section>
+
+<ul class="notification-list" id="notificationList">
+  <% notifications.forEach(function(n) { %>
+    <li class="notification <%= n.read ? 'is-read' : 'is-unread' %>" data-id="<%= n.id %>">
+      <div class="notification__dot"></div>
+      <div class="notification__body">
+        <a href="<%= n.link %>" class="notification__title"><%= n.title %></a>
+        <p class="muted"><%= n.body %></p>
+        <span class="notification__time"><%= new Date(n.createdAt).toLocaleString('en-GB') %></span>
+      </div>
+      <div class="notification__actions">
+        <% if (!n.read) { %><button class="icon-btn" data-action="read"><i data-lucide="check"></i></button><% } %>
+        <button class="icon-btn" data-action="delete"><i data-lucide="trash-2"></i></button>
+      </div>
+    </li>
+  <% }); %>
+</ul>

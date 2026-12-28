@@ -1,0 +1,21 @@
+.assignment-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+.assignment-card {
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.assignment-card__top { display: flex; justify-content: space-between; }
+.assignment-card h4 { margin: 4px 0 0; font-size: 15.5px; }
+.assignment-card__due { font-size: 12.5px; color: var(--text-secondary); display: flex; align-items: center; gap: 6px; margin: 0; }
+.assignment-card__due svg { width: 14px; height: 14px; }
+.assignment-card__foot { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
+
+.feedback {
+  border-radius: var(--radius);
+  padding: 16px;
+  background: var(--bg-card-2);
+  border: 1px solid var(--border);
+  margin-bottom: 14px;
+}

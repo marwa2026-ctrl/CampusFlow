@@ -1,0 +1,53 @@
+<section class="page-head">
+  <h2>Study Planner</h2>
+  <p class="muted">Organise your study tasks, sessions and goals.</p>
+</section>
+
+<section class="panel">
+  <header class="panel__head">
+    <h3>Tasks</h3>
+    <button class="btn btn--primary btn--sm" id="newTaskBtn"><i data-lucide="plus"></i> New Task</button>
+  </header>
+
+  <ul class="task-list" id="taskList">
+    <% tasks.forEach(function(t) { %>
+      <li class="task <%= t.done ? 'is-done' : '' %>" data-id="<%= t.id %>">
+        <button class="task__check" data-action="toggle"><i data-lucide="<%= t.done ? 'check-circle' : 'circle' %>"></i></button>
+        <div class="task__body">
+          <span class="task__title"><%= t.title %></span>
+          <span class="task__meta">
+            <%= t.course ? t.course.title : 'General' %>
+            <% if (t.dueDate) { %> · Due <%= new Date(t.dueDate).toLocaleDateString('en-GB') %><% } %>
+          </span>
+        </div>
+        <span class="badge badge--<%= t.priority === 'high' ? 'danger' : t.priority === 'medium' ? 'warn' : 'neutral' %>"><%= t.priority %></span>
+        <button class="icon-btn" data-action="delete"><i data-lucide="trash-2"></i></button>
+      </li>
+    <% }); %>
+  </ul>
+</section>
+
+<section class="panel">
+  <h3>Goals</h3>
+  <ul class="list">
+    <% goals.forEach(function(g) { %>
+      <li class="list__item">
+        <div>
+          <span class="list__title"><%= g.title %></span>
+          <div class="progress__bar" data-progress="<%= Number(g.progress) || 0 %>"></div>
+        </div>
+        <span class="badge badge--neutral"><%= g.progress %>%</span>
+      </li>
+    <% }); %>
+  </ul>
+</section>
+<script>
+  document.querySelectorAll('[data-progress]').forEach((bar) => {
+    const progress = Math.max(
+      0,
+      Math.min(100, Number(bar.dataset.progress) || 0)
+    );
+
+    bar.style.width = `${progress}%`;
+  });
+</script>

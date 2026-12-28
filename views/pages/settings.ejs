@@ -1,0 +1,36 @@
+<section class="page-head">
+  <h2>Settings</h2>
+  <p class="muted">Customise your CampusFlow experience.</p>
+</section>
+
+<section class="panel">
+  <h3>Appearance</h3>
+  <div class="setting-row">
+    <div>
+      <strong>Theme</strong>
+      <p class="muted">Switch between dark and light mode.</p>
+    </div>
+    <button class="btn btn--ghost" id="settingsThemeToggle">Toggle Theme</button>
+  </div>
+</section>
+
+<section class="panel">
+  <h3>Notifications</h3>
+  <div class="setting-row"><div><strong>Assignments</strong><p class="muted">New assignments and grading updates.</p></div>
+    <input type="checkbox" class="switch" data-pref="assignments" <%= student.preferences?.notifications?.assignments !== false ? 'checked' : '' %> /></div>
+  <div class="setting-row"><div><strong>Exams</strong><p class="muted">Exam schedules and reminders.</p></div>
+    <input type="checkbox" class="switch" data-pref="exams" <%= student.preferences?.notifications?.exams !== false ? 'checked' : '' %> /></div>
+  <div class="setting-row"><div><strong>Messages</strong><p class="muted">Messages from instructors.</p></div>
+    <input type="checkbox" class="switch" data-pref="messages" <%= student.preferences?.notifications?.messages !== false ? 'checked' : '' %> /></div>
+  <div class="setting-row"><div><strong>Meetings</strong><p class="muted">Live class reminders.</p></div>
+    <input type="checkbox" class="switch" data-pref="meetings" <%= student.preferences?.notifications?.meetings !== false ? 'checked' : '' %> /></div>
+</section>
+
+<section class="panel">
+  <h3>Password</h3>
+  <form id="passwordForm">
+    <div class="field"><label>Current Password</label><input type="password" name="currentPassword" required /></div>
+    <div class="field"><label>New Password</label><input type="password" name="newPassword" required minlength="8" /></div>
+    <button class="btn btn--primary" type="submit">Change Password</button>
+  </form>
+</section>

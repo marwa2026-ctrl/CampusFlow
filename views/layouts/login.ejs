@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign in · CampusFlow</title>
+  <link rel="stylesheet" href="/public/css/variables.css" />
+  <link rel="stylesheet" href="/public/css/main.css" />
+  <link rel="stylesheet" href="/public/css/components.css" />
+  <style>
+    .auth { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+    .auth__card { width: min(430px, 100%); padding: 40px; border-radius: 22px; }
+    .auth__brand { display: flex; align-items: center; gap: 12px; margin-bottom: 28px; }
+    .auth__mark {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: linear-gradient(140deg, #fff, #8a8a8a);
+      display: grid; place-items: center; color: #080808; font-weight: 800;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .auth__title { font-size: 24px; font-weight: 700; margin: 0 0 6px; }
+    .auth__subtitle { color: var(--text-secondary); font-size: 14px; margin: 0 0 28px; }
+    .auth__hint {
+      margin-top: 22px; padding: 14px; border-radius: 12px;
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+      font-size: 12.5px; color: var(--text-secondary); line-height: 1.7;
+    }
+    .auth__hint code { color: var(--text-primary); font-family: ui-monospace, monospace; }
+  </style>
+</head>
+<body>
+  <div class="auth">
+    <div class="auth__card glass">
+      <div class="auth__brand">
+        <div class="auth__mark">CF</div>
+        <div>
+          <strong style="display:block; font-size:15px;">CampusFlow</strong>
+          <span style="font-size:12px; color: var(--text-muted);">Personal Academic Workspace</span>
+        </div>
+      </div>
+
+      <h1 class="auth__title">Welcome back</h1>
+      <p class="auth__subtitle">Sign in to continue to your academic space.</p>
+
+      <form id="loginForm" autocomplete="on">
+        <div class="field">
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email" value="<%= email %>" required autocomplete="username" />
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" value="<%= password %>" required autocomplete="current-password" />
+        </div>
+
+        <div class="form-error" id="loginError" hidden></div>
+
+        <button type="submit" class="btn btn--primary btn--block" id="loginBtn">
+          Sign in to CampusFlow
+        </button>
+      </form>
+
+      <div class="auth__hint">
+        <strong style="color: var(--text-primary);">Demo account</strong><br />
+        Email: <code>aarav.mehta@campusflow.edu</code><br />
+        Password: <code>campusflow</code>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('loginForm');
+    const errorBox = document.getElementById('loginError');
+    const button = document.getElementById('loginBtn');
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      errorBox.hidden = true;
+      button.disabled = true;
+      button.textContent = 'Signing in...';
+
+      try {
+        const response = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: form.email.value,
+            password: form.password.value
+          })
+        });
+
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'Sign in failed.');
+
+        window.location.href = '/';
+      } catch (err) {
+        errorBox.textContent = err.message;
+        errorBox.hidden = false;
+        button.disabled = false;
+        button.textContent = 'Sign in to CampusFlow';
+      }
+    });
+  </script>
+</body>
+</html>

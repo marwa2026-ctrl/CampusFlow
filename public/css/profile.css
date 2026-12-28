@@ -1,0 +1,2 @@
+.profile-card { display: flex; gap: 24px; align-items: center; padding: 28px; border-radius: var(--radius-lg); margin-bottom: 22px; flex-wrap: wrap; }
+.profile-card__info h3 { font-size: 22px; margin-bottom: 6px; }

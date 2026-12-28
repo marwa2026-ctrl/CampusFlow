@@ -1,0 +1,50 @@
+<section class="page-head page-head--row">
+  <div>
+    <h2>Profile</h2>
+    <p class="muted">Manage your personal and contact information.</p>
+  </div>
+  <button class="btn btn--primary" id="editProfileBtn"><i data-lucide="pencil"></i> Edit Profile</button>
+</section>
+
+<section class="profile-card glass">
+  <div class="profile-card__avatar">
+    <div class="avatar avatar--lg" id="profileAvatar">
+      <% if (student.avatar) { %><img src="<%= student.avatar %>" alt="" /><% } else { %>
+        <span><%= student.name.split(' ').map(function(w){return w[0];}).slice(0,2).join('') %></span>
+      <% } %>
+    </div>
+  </div>
+  <div class="profile-card__info">
+    <h3><%= student.name %></h3>
+    <p class="muted"><%= student.studentId %> · <%= student.department %></p>
+    <p class="muted"><%= student.semester %> · <%= student.academicYear %></p>
+    <p><%= student.bio %></p>
+  </div>
+</section>
+
+<section class="panel">
+  <h3>Contact Information</h3>
+  <dl class="detail-grid">
+    <dt>Email</dt><dd><%= student.email %></dd>
+    <dt>Phone</dt><dd><%= student.phone %></dd>
+    <dt>Address</dt><dd><%= student.address %></dd>
+  </dl>
+</section>
+
+<dialog class="modal" id="profileDialog">
+  <form method="dialog" class="modal__body" id="profileForm">
+    <h3>Edit Profile</h3>
+    <div class="field"><label>Full Name</label><input name="name" value="<%= student.name %>" required /></div>
+    <div class="field"><label>Phone</label><input name="phone" value="<%= student.phone %>" /></div>
+    <div class="field"><label>Address</label><input name="address" value="<%= student.address %>" /></div>
+    <div class="field"><label>Biography</label><textarea name="bio" rows="4"><%= student.bio %></textarea></div>
+    <div class="field">
+      <label>Profile Photo</label>
+      <input type="file" id="avatarInput" accept="image/*" />
+    </div>
+    <div class="modal__actions">
+      <button class="btn btn--ghost" type="button" id="cancelProfile">Cancel</button>
+      <button class="btn btn--primary" type="submit">Save Changes</button>
+    </div>
+  </form>
+</dialog>

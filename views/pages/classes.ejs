@@ -1,0 +1,26 @@
+<section class="page-head">
+  <h2>My Classes</h2>
+  <p class="muted">Your enrolled courses and available subjects.</p>
+</section>
+
+<div class="course-grid">
+  <% enrolled.forEach(function(c) { %>
+    <article class="course-card glass">
+      <div class="course-card__top">
+        <span class="badge badge--neutral"><%= c.code %></span>
+        <span class="badge badge--neutral"><%= c.credits %> credits</span>
+      </div>
+      <h3 class="course-card__title"><%= c.title %></h3>
+      <p class="course-card__desc"><%= c.description %></p>
+      <div class="course-card__meta">
+        <span><i data-lucide="user-round"></i> <%= c.teacher ? c.teacher.name : '—' %></span>
+        <span><i data-lucide="map-pin"></i> <%= c.room %></span>
+      </div>
+      <div class="progress">
+        <div class="progress__bar" data-width="<%= c.progress %>"></div>
+      </div>
+      <p class="course-card__progress"><%= c.progress %>% complete</p>
+      <a class="btn btn--ghost btn--block" href="/classes/<%= c.id %>">Open Course</a>
+    </article>
+  <% }); %>
+</div>

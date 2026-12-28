@@ -1,0 +1,22 @@
+<section class="page-head">
+  <h2>Exams</h2>
+  <p class="muted">Upcoming examination schedule and instructions.</p>
+</section>
+
+<div class="exam-list">
+  <% upcoming.forEach(function(e) { %>
+    <article class="exam-card glass">
+      <div class="exam-card__date">
+        <strong><%= new Date(e.date).toLocaleDateString('en-GB', { day: 'numeric' }) %></strong>
+        <span><%= new Date(e.date).toLocaleDateString('en-GB', { month: 'short' }) %></span>
+      </div>
+      <div class="exam-card__body">
+        <h4><%= e.title %></h4>
+        <p class="muted"><%= e.course ? e.course.title : '' %> · <%= e.start %> – <%= e.end %> · <%= e.location %></p>
+        <ul class="list list--plain">
+          <% (e.instructions || []).forEach(function(i) { %><li><i data-lucide="check"></i> <%= i %></li><% }); %>
+        </ul>
+      </div>
+    </article>
+  <% }); %>
+</div>

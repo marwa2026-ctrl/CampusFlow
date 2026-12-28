@@ -1,0 +1,28 @@
+<section class="page-head">
+  <h2>Materials</h2>
+  <p class="muted">Course notes, slides, PDFs and reference links.</p>
+</section>
+
+<div class="filter-bar" id="materialFilters">
+  <button class="chip is-active" data-course="all">All</button>
+  <% courses.forEach(function(c) { %>
+    <button class="chip" data-course="<%= c.id %>"><%= c.title %></button>
+  <% }); %>
+</div>
+
+<div class="material-grid" id="materialGrid">
+  <% materials.forEach(function(m) { %>
+    <article class="material-card glass" data-course="<%= m.courseId %>">
+      <div class="material-card__icon"><i data-lucide="<%= m.type === 'pdf' ? 'file-text' : m.type === 'link' ? 'link' : m.type === 'presentation' ? 'presentation' : 'file' %>"></i></div>
+      <h4><%= m.title %></h4>
+      <p class="muted"><%= m.course ? m.course.title : '' %></p>
+      <div class="material-card__foot">
+        <span class="badge badge--neutral"><%= m.type.toUpperCase() %></span>
+        <span class="muted"><%= m.size %></span>
+      </div>
+      <button class="btn btn--ghost btn--sm bookmark-btn" data-id="<%= m.id %>" data-active="<%= m.bookmarked %>">
+        <i data-lucide="bookmark"></i> <span><%= m.bookmarked ? 'Bookmarked' : 'Bookmark' %></span>
+      </button>
+    </article>
+  <% }); %>
+</div>

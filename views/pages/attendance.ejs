@@ -1,0 +1,57 @@
+<section class="page-head">
+  <h2>Attendance</h2>
+  <p class="muted">Official attendance records — read only. Submit a correction request if something looks wrong.</p>
+</section>
+
+<div class="stat-row">
+  <div class="stat-card glass"><span>Overall</span><strong><%= stats.percentage %>%</strong></div>
+  <div class="stat-card glass"><span>Present</span><strong><%= stats.present %></strong></div>
+  <div class="stat-card glass"><span>Late</span><strong><%= stats.late %></strong></div>
+  <div class="stat-card glass"><span>Absent</span><strong><%= stats.absent %></strong></div>
+</div>
+
+<div class="grid grid--2">
+  <section class="panel">
+    <h3>Per-Course Attendance</h3>
+    <ul class="list">
+      <% courseList.forEach(function(c) { var s = stats.perCourse[c.id]; if (!s) return; %>
+        <li class="list__item">
+          <div>
+            <span class="list__title"><%= c.title %></span>
+            <p class="list__meta"><%= s.present %> present · <%= s.late %> late · <%= s.absent %> absent</p>
+          </div>
+          <span class="badge <%= s.percentage >= 75 ? 'badge--success' : 'badge--warn' %>"><%= s.percentage %>%</span>
+        </li>
+      <% }); %>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h3>Monthly Summary</h3>
+    <ul class="list">
+      <% Object.keys(monthly).sort().reverse().slice(0, 6).forEach(function(month) { var m = monthly[month]; %>
+        <li class="list__item">
+          <span class="list__title"><%= month %></span>
+          <span class="list__meta"><%= m.present %>/<%= m.total %> present</span>
+        </li>
+      <% }); %>
+    </ul>
+  </section>
+</div>
+
+<section class="panel">
+  <h3>Recent Records</h3>
+  <table class="table">
+    <thead><tr><th>Date</th><th>Course</th><th>Time</th><th>Status</th></tr></thead>
+    <tbody>
+      <% records.slice(0, 20).forEach(function(r) { %>
+        <tr>
+          <td><%= r.date %></td>
+          <td><%= courses[r.courseId] ? courses[r.courseId].title : r.courseId %></td>
+          <td><%= r.time %></td>
+          <td><span class="badge <%= r.status === 'present' ? 'badge--success' : r.status === 'late' ? 'badge--warn' : 'badge--danger' %>"><%= r.status %></span></td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+</section>

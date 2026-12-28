@@ -1,0 +1,9 @@
+.task-list { list-style: none; margin: 0; padding: 0; }
+.task { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.task:last-child { border-bottom: none; }
+.task.is-done .task__title { text-decoration: line-through; color: var(--text-muted); }
+.task__check { background: none; border: none; color: var(--text-secondary); cursor: pointer; padding: 4px; }
+.task__check svg { width: 20px; height: 20px; }
+.task__body { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.task__title { font-size: 13.5px; }
+.task__meta { font-size: 11.5px; color: var(--text-muted); }

@@ -1,0 +1,10 @@
+.certificate-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+.certificate-card { border-radius: var(--radius-lg); padding: 24px; text-align: center; display: flex; flex-direction: column; gap: 10px; align-items: center; }
+.certificate-card__seal { width: 56px; height: 56px; border-radius: 50%; background: var(--bg-elevated); display: grid; place-items: center; }
+.certificate-card__id { font-family: var(--mono); font-size: 11px; color: var(--text-muted); }
+
+@media print {
+  .sidebar, .navbar, .toast-stack { display: none !important; }
+  .app-main { margin-left: 0 !important; }
+  .certificate-card { break-inside: avoid; }
+}

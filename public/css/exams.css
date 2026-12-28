@@ -1,0 +1,5 @@
+.exam-list { display: flex; flex-direction: column; gap: 16px; }
+.exam-card { display: flex; gap: 20px; border-radius: var(--radius-lg); padding: 20px; }
+.exam-card__date { width: 70px; flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--bg-elevated); border-radius: 12px; padding: 10px 0; }
+.exam-card__date strong { font-size: 22px; }
+.exam-card__date span { font-size: 11px; text-transform: uppercase; color: var(--text-muted); }

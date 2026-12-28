@@ -1,0 +1,33 @@
+<section class="page-head">
+  <h2>Messages</h2>
+  <p class="muted">Communicate with your instructors.</p>
+</section>
+
+<div class="messenger">
+  <aside class="messenger__sidebar" id="conversationList">
+    <% conversations.forEach(function(c, index) { %>
+      <button class="conversation <%= index === 0 ? 'is-active' : '' %>" data-id="<%= c.id %>">
+        <div class="avatar avatar--sm"><span><%= c.teacher ? c.teacher.name.split(' ').map(function(w){return w[0];}).slice(0,2).join('') : 'T' %></span></div>
+        <div class="conversation__body">
+          <strong><%= c.teacher ? c.teacher.name : 'Instructor' %></strong>
+          <span><%= c.messages && c.messages.length ? c.messages[c.messages.length - 1].text : '' %></span>
+        </div>
+        <% if (c.unread) { %><span class="conversation__dot"></span><% } %>
+      </button>
+    <% }); %>
+  </aside>
+
+  <section class="messenger__window" id="messageWindow">
+    <header class="messenger__header">
+      <div class="avatar avatar--sm" id="activeAvatar"><span>—</span></div>
+      <strong id="activeName">Select a conversation</strong>
+    </header>
+
+    <div class="messenger__messages" id="messageList"></div>
+
+    <form class="messenger__composer" id="messageForm">
+      <input type="text" id="messageInput" placeholder="Write a message..." autocomplete="off" />
+      <button type="submit" class="btn btn--primary"><i data-lucide="send"></i></button>
+    </form>
+  </section>
+</div>

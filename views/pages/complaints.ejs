@@ -1,0 +1,39 @@
+<section class="page-head page-head--row">
+  <div>
+    <h2>Complaints</h2>
+    <p class="muted">Submit and track student service requests.</p>
+  </div>
+  <button class="btn btn--primary" id="newComplaintBtn"><i data-lucide="plus"></i> New Complaint</button>
+</section>
+
+<div class="complaint-list" id="complaintList">
+  <% complaints.forEach(function(c) { %>
+    <article class="complaint-card glass">
+      <div class="complaint-card__top">
+        <span class="badge badge--neutral"><%= c.category %></span>
+        <span class="badge badge--<%= c.status === 'resolved' ? 'success' : c.status === 'rejected' ? 'danger' : 'warn' %>"><%= c.status %></span>
+      </div>
+      <h4><%= c.title %></h4>
+      <p class="muted"><%= c.description %></p>
+      <p class="muted" style="font-size:12px;">Submitted <%= new Date(c.createdAt).toLocaleDateString('en-GB') %></p>
+    </article>
+  <% }); %>
+</div>
+
+<dialog class="modal" id="complaintDialog">
+  <form method="dialog" class="modal__body" id="complaintForm">
+    <h3>New Complaint</h3>
+    <div class="field"><label>Category</label>
+      <select name="category">
+        <option>Academics</option><option>Facilities</option><option>Administration</option>
+        <option>Transport</option><option>IT Services</option><option>Other</option>
+      </select>
+    </div>
+    <div class="field"><label>Title</label><input name="title" required maxlength="140" /></div>
+    <div class="field"><label>Description</label><textarea name="description" rows="5" required minlength="10"></textarea></div>
+    <div class="modal__actions">
+      <button class="btn btn--ghost" type="button" id="cancelComplaint">Cancel</button>
+      <button class="btn btn--primary" type="submit">Submit Complaint</button>
+    </div>
+  </form>
+</dialog>

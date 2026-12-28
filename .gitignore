@@ -1,0 +1,23 @@
+# Environment / secrets — NEVER commit
+.env
+.env.local
+.env.*.local
+
+# Dependencies
+node_modules/
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Uploads — user-uploaded files, not source
+public/uploads/
+
+# Old JSON data folder (no longer used now that MongoDB is active)
+data/
+
+# Logs
+*.log
+npm-debug.log*

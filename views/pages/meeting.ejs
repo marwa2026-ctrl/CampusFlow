@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title><%= meeting.title %> · CampusFlow Meeting</title>
+  <link rel="stylesheet" href="/public/css/variables.css" />
+  <link rel="stylesheet" href="/public/css/main.css" />
+  <link rel="stylesheet" href="/public/css/components.css" />
+  <link rel="stylesheet" href="/public/css/meeting-room.css" />
+</head>
+<body class="meeting-body">
+  <div id="meetingApp"
+       data-meeting-id="<%= meeting.id %>"
+       data-meeting-title="<%= meeting.title %>"
+       data-course="<%= meeting.course ? meeting.course.title : '' %>"
+       data-teacher="<%= meeting.hostName || (meeting.teacher && meeting.teacher.name) || 'Instructor' %>"
+       data-student-name="<%= student.name %>"
+       data-turn-configured="<%= turnConfigured ? 'true' : 'false' %>"
+       data-max-peers="<%= maxPeers %>">
+  </div>
+
+  <script type="application/json" id="iceConfig"><%- JSON.stringify(iceServers) %></script>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="/public/js/app.js"></script>
+  <script src="/public/js/signaling.js"></script>
+  <script src="/public/js/meeting-room.js"></script>
+</body>
+</html>

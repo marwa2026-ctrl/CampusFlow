@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="<%= student.preferences?.theme === 'dark' ? 'dark' : 'light' %>"></html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title><%= title %> · CampusFlow</title>
+  <link rel="icon" href="/public/images/favicon.svg" type="image/svg+xml" />
+
+  <link rel="stylesheet" href="/public/css/variables.css" />
+  <link rel="stylesheet" href="/public/css/main.css" />
+  <link rel="stylesheet" href="/public/css/typography.css" />
+  <link rel="stylesheet" href="/public/css/sidebar.css" />
+  <link rel="stylesheet" href="/public/css/navbar.css" />
+  <link rel="stylesheet" href="/public/css/components.css" />
+  <link rel="stylesheet" href="/public/css/responsive.css" />
+  <% css.forEach(function(file) { %>
+  <link rel="stylesheet" href="/public/css/<%= file %>" />
+  <% }); %>
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('cf-theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="app-shell">
+    <%- include('../partials/sidebar', { page: page, nav: nav, student: student, unread: unread, unreadMessages: unreadMessages }) %>
+
+    <div class="app-main">
+      <%- include('../partials/navbar', { title: title, breadcrumb: breadcrumb, student: student, unread: unread }) %>
+
+      <main class="page" id="page">
+        <%- body %>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+  <div class="scrim" id="scrim" hidden></div>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="/public/js/app.js"></script>
+  <% scripts.forEach(function(file) { %>
+  <script src="/public/js/<%= file %>"></script>
+  <% }); %>
+</body>
+</html>

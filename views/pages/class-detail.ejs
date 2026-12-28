@@ -1,0 +1,49 @@
+<section class="page-head">
+  <a class="back-link" href="/classes"><i data-lucide="arrow-left"></i> Back to My Classes</a>
+  <h2><%= course.title %> <span class="badge badge--neutral"><%= course.code %></span></h2>
+  <p class="muted"><%= course.description %></p>
+</section>
+
+<div class="grid grid--2">
+  <section class="panel">
+    <h3>Instructor</h3>
+    <% if (teacher) { %>
+      <p><strong><%= teacher.name %></strong></p>
+      <p class="muted"><%= teacher.title %> · <%= teacher.email %></p>
+      <p class="muted">Office: <%= teacher.office %></p>
+    <% } %>
+  </section>
+
+  <section class="panel">
+    <h3>Learning Objectives</h3>
+    <ul class="list list--plain">
+      <% course.objectives.forEach(function(o) { %><li><i data-lucide="check"></i> <%= o %></li><% }); %>
+    </ul>
+  </section>
+</div>
+
+<div class="grid grid--2">
+  <section class="panel">
+    <h3>Assignments (<%= assignments.length %>)</h3>
+    <ul class="list">
+      <% assignments.forEach(function(a) { %>
+        <li class="list__item">
+          <a class="list__title" href="/assignments/<%= a.id %>"><%= a.title %></a>
+          <span class="badge badge--neutral"><%= a.maxMarks %> marks</span>
+        </li>
+      <% }); %>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h3>Materials (<%= materials.length %>)</h3>
+    <ul class="list">
+      <% materials.forEach(function(m) { %>
+        <li class="list__item">
+          <span class="list__title"><%= m.title %></span>
+          <span class="badge badge--neutral"><%= m.type.toUpperCase() %></span>
+        </li>
+      <% }); %>
+    </ul>
+  </section>
+</div>
